@@ -2,10 +2,10 @@
 import copy
 import json
 import os
-from datetime import date
 
 from openai import OpenAI
 
+from . import tiempo
 from .db import ESPECIALIDADES
 
 SYSTEM_PROMPT = """Eres MediBot, asistente virtual de la Clínica Salud Integral (Perú).
@@ -107,7 +107,7 @@ def responder(mensajes):
                             "sin comillas ni espacios, y reinicia Streamlit.")
         return out
     client = get_client()
-    system = SYSTEM_PROMPT.format(hoy=date.today().isoformat(), esp=", ".join(ESPECIALIDADES))
+    system = SYSTEM_PROMPT.format(hoy=tiempo.hoy().isoformat(), esp=", ".join(ESPECIALIDADES))
     historial = [{"role": m["role"], "content": m["content"]} for m in mensajes[-12:]]
     msgs = [{"role": "system", "content": system}] + historial
     ultimo_error = None

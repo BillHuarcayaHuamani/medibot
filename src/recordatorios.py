@@ -1,12 +1,12 @@
 """RPA de recordatorios: avisa a los pacientes con cita al día siguiente."""
-from datetime import date, timedelta
+from datetime import timedelta
 
-from . import db, notifier
+from . import db, notifier, tiempo
 
 
 def enviar_recordatorios(fecha=None):
     """Envía recordatorios de los turnos de `fecha` (por defecto, mañana). Devuelve cuántos turnos se avisaron."""
-    fecha = fecha or (date.today() + timedelta(days=1)).isoformat()
+    fecha = fecha or (tiempo.hoy() + timedelta(days=1)).isoformat()
     enviados = 0
     for t in db.turnos_para_recordatorio(fecha):
         est = notifier.notificar(t["id"], t, tipo="recordatorio")

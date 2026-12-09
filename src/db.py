@@ -1,7 +1,7 @@
 """Capa de datos (SQLite): turnos, notificaciones y consultas. Incluye migración automática."""
 import os
 import sqlite3
-from datetime import datetime
+from . import tiempo
 
 DB_PATH = os.getenv("DB_PATH", "data/clinica.db")
 ESPECIALIDADES = ["Medicina General", "Pediatría", "Cardiología", "Dermatología", "Ginecología"]
@@ -51,7 +51,7 @@ def init_db():
 
 
 def _ahora():
-    return datetime.now().isoformat(timespec="seconds")
+    return tiempo.ahora().isoformat(timespec="seconds")
 
 
 def horarios_disponibles(especialidad, fecha):

@@ -1,4 +1,4 @@
-from datetime import date, timedelta
+from datetime import timedelta
 
 import pandas as pd
 import plotly.express as px
@@ -6,7 +6,7 @@ import streamlit as st
 from dotenv import load_dotenv
 
 load_dotenv()
-from src import chatbot, db, notifier, recordatorios  # noqa: E402
+from src import chatbot, db, notifier, recordatorios, tiempo  # noqa: E402
 
 st.set_page_config(page_title="MediBot", page_icon="🩺", layout="wide")
 db.init_db()
@@ -126,7 +126,7 @@ with tab_dash:
 
     st.subheader("⏰ Recordatorios automáticos")
     r1, r2 = st.columns([1, 2])
-    objetivo = r1.date_input("Citas del día", value=date.today() + timedelta(days=1))
+    objetivo = r1.date_input("Citas del día", value=tiempo.hoy() + timedelta(days=1))
     pendientes = db.turnos_para_recordatorio(objetivo.isoformat())
     r2.write(f"Pacientes pendientes de aviso: **{len(pendientes)}**")
     if r2.button("📨 Enviar recordatorios ahora", disabled=not pendientes):
